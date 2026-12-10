@@ -407,7 +407,7 @@ export const clients = [
   {
     name: "MLB Assessoria Contábil",
     detail: "Cliente atual de TI.",
-    logo: "/clients/mlb-assessoria-contabil.png",
+    logo: "/clients/mlb-assessoria-contabil.webp",
     quote:
       "Nossa parceria com a Checkinfra já dura mais de 3 anos e transformou a nossa operação. Eles realizaram uma reestruturação completa da nossa TI, implementando ferramentas colaborativas e soluções integradas de Inteligência Artificial. Com o novo ecossistema de compartilhamento de arquivos — que garante segurança absoluta e alta disponibilidade — a produtividade e a confiança da nossa equipe deram um salto exponencial.",
     author: "Mirian Neves",
@@ -416,7 +416,7 @@ export const clients = [
   {
     name: "Creche Gente Curiosa",
     detail: "Cliente de referência, com contrato de manutenção.",
-    logo: "/clients/creche-gente-curiosa.png",
+    logo: "/clients/creche-gente-curiosa.webp",
     quote:
       "Antes da Checkinfra, sofríamos muito com a falta de suporte técnico. Hoje, nossas solicitações são resolvidas sempre dentro do prazo programado e contamos com uma manutenção preventiva rigorosa. O maior diferencial é a entrega completa da infraestrutura: não precisamos mais procurar eletricistas à parte para implementar nossos projetos de segurança eletrônica. Eles resolvem tudo de ponta a ponta com muita competência.",
     author: "Roselene Nascimento",
@@ -425,7 +425,7 @@ export const clients = [
   {
     name: "Deck65 Depósito & Tabacaria",
     detail: "",
-    logo: "/clients/deck65.png",
+    logo: "/clients/deck65.webp",
     quote:
       "Fizemos nosso sistema de câmeras com a empresa Checkinfra e só temos a agradecer. O orçamento foi justo e a atenção, do momento do orçamento até o pós-venda, é muito boa. Em breve pretendemos aumentar a quantidade de câmeras e já sabemos quem vai cuidar disso... Checkinfra! Gratidão... 🏆",
     author: "Allan Reis",

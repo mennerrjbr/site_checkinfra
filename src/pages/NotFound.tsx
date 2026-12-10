@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom"
 import { IconWhatsApp } from "../components/Icons.tsx"
 import { Seo } from "../components/Seo.tsx"
-import { primaryButtonClass, secondaryButtonClass, WhatsAppLink } from "../components/WhatsAppLink.tsx"
+import { WhatsAppLink } from "../components/WhatsAppLink.tsx"
 import { messages, pages, waLink } from "../content/site.ts"
 
 export function NotFound() {
@@ -10,24 +10,27 @@ export function NotFound() {
   return (
     <>
       <Seo pathname={location.pathname} />
-      <section className="mx-auto max-w-3xl px-5 py-20">
-        <p className="text-sm font-semibold text-accent">404</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight">Página não encontrada</h1>
-        <p className="mt-4 text-lg leading-relaxed text-mist">
-          Esse caminho não faz parte do site da CheckInfra. A página inicial, os planos e o WhatsApp
-          seguem disponíveis.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link to={pages.home.path} className={secondaryButtonClass}>
-            Ir para o início
-          </Link>
-          <Link to={pages.planos.path} className={secondaryButtonClass}>
-            Ver planos
-          </Link>
-          <WhatsAppLink href={waLink(messages.notFound)} className={primaryButtonClass}>
-            <IconWhatsApp className="h-4 w-4" />
-            WhatsApp
-          </WhatsAppLink>
+      <section className="page-hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="wrap">
+          <p className="eyebrow">404</p>
+          <h1>Página não encontrada</h1>
+          <p className="lead">
+            Esse caminho não faz parte do site da CheckInfra. A página inicial, os planos e o WhatsApp
+            seguem disponíveis.
+          </p>
+          <div className="actions">
+            <Link to={pages.home.path} className="btn btn-ghost">
+              Ir para o início
+            </Link>
+            <Link to={pages.planos.path} className="btn btn-ghost">
+              Ver planos
+            </Link>
+            <WhatsAppLink href={waLink(messages.notFound)} className="btn btn-primary">
+              <IconWhatsApp />
+              WhatsApp
+            </WhatsAppLink>
+          </div>
         </div>
       </section>
     </>

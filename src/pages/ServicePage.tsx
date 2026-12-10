@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom"
-import { IconWhatsApp } from "../components/Icons.tsx"
+import { IconTick, IconWhatsApp } from "../components/Icons.tsx"
 import { PageIntro } from "../components/PageIntro.tsx"
 import { Seo } from "../components/Seo.tsx"
-import { primaryButtonClass, WhatsAppLink } from "../components/WhatsAppLink.tsx"
+import { WhatsAppLink } from "../components/WhatsAppLink.tsx"
 import { facts, servicePages, waLink, type ServicePageContent } from "../content/site.ts"
 
 function ServiceView({ service }: { service: ServicePageContent }) {
@@ -10,54 +10,69 @@ function ServiceView({ service }: { service: ServicePageContent }) {
     <>
       <Seo pathname={service.meta.path} />
       <PageIntro meta={service.meta} eyebrow={facts.partner} title={service.h1} lede={service.lede} />
-      <div className="mx-auto max-w-6xl space-y-14 px-5 py-14">
-        <section className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">{service.problemTitle}</h2>
-          <div className="mt-4 space-y-3 text-base leading-relaxed text-mist">
+      <section className="block">
+        <div className="wrap">
+          <div className="sec-head single">
+            <h2>{service.problemTitle}</h2>
+          </div>
+          <div className="prose">
             {service.problem.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </section>
-        <section className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight">{service.solutionTitle}</h2>
-          <div className="mt-4 space-y-3 text-base leading-relaxed text-mist">
+        </div>
+      </section>
+      <section className="block prose-sec">
+        <div className="wrap">
+          <div className="sec-head single">
+            <h2>{service.solutionTitle}</h2>
+          </div>
+          <div className="prose">
             {service.solution.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">{service.includedTitle}</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        </div>
+      </section>
+      <section className="block">
+        <div className="wrap">
+          <div className="sec-head single">
+            <h2>{service.includedTitle}</h2>
+          </div>
+          <ul className="included">
             {service.included.map((item) => (
-              <li key={item} className="rounded-2xl border border-white/10 bg-navy-2 px-4 py-3 text-sm leading-relaxed">
+              <li key={item}>
+                <IconTick />
                 {item}
               </li>
             ))}
           </ul>
-        </section>
-        <section>
-          <h2 className="text-2xl font-semibold tracking-tight">{service.planTitle}</h2>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-mist">{service.planIntro}</p>
-          <ul className="mt-5 grid gap-3">
+        </div>
+      </section>
+      <section className="block prose-sec">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{service.planTitle}</h2>
+            <p>{service.planIntro}</p>
+          </div>
+          <ul className="fit-list">
             {service.planFit.map((item) => (
-              <li key={item.name} className="rounded-2xl border border-white/10 p-5">
-                <h3 className="text-lg font-semibold">
-                  <Link to={item.href} className="underline decoration-accent/50 underline-offset-4">
-                    {item.name}
-                  </Link>
+              <li className="fit" key={item.name}>
+                <h3>
+                  <Link to={item.href}>{item.name}</Link>
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{item.text}</p>
+                <p>{item.text}</p>
               </li>
             ))}
           </ul>
-        </section>
-        <WhatsAppLink href={waLink(service.message)} className={primaryButtonClass}>
-          <IconWhatsApp className="h-4 w-4" />
-          Pedir análise gratuita
-        </WhatsAppLink>
-      </div>
+          <div className="actions">
+            <WhatsAppLink href={waLink(service.message)} className="btn btn-primary">
+              <IconWhatsApp />
+              Pedir análise gratuita
+            </WhatsAppLink>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

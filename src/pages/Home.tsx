@@ -1,11 +1,28 @@
 import { Link } from "react-router-dom"
-import { IconAccess, IconAlarm, IconCamera, IconWhatsApp } from "../components/Icons.tsx"
+import {
+  IconAccess,
+  IconAlarm,
+  IconArrow,
+  IconBadge,
+  IconBox,
+  IconCalendar,
+  IconCamera,
+  IconPin,
+  IconWhatsApp,
+} from "../components/Icons.tsx"
 import { PlanCards } from "../components/PlanCards.tsx"
 import { Seo } from "../components/Seo.tsx"
-import { primaryButtonClass, secondaryButtonClass, WhatsAppLink } from "../components/WhatsAppLink.tsx"
+import { WhatsAppLink } from "../components/WhatsAppLink.tsx"
 import { clients, company, facts, homeServices, messages, pages, waLink } from "../content/site.ts"
 
 const serviceIcons = [IconCamera, IconAlarm, IconAccess] as const
+
+const factItems = [
+  { icon: IconCalendar, label: facts.since },
+  { icon: IconBadge, label: facts.partner },
+  { icon: IconBox, label: facts.equipment },
+  { icon: IconPin, label: facts.area },
+] as const
 
 const steps = [
   {
@@ -26,131 +43,149 @@ export function Home() {
   return (
     <>
       <Seo pathname={pages.home.path} />
-      <section className="relative overflow-hidden border-b border-white/10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,185,242,0.18),transparent_52%),radial-gradient(ellipse_at_bottom_left,rgba(63,169,245,0.12),transparent_46%)]" />
-        <img
-          src="/brand/symbol.svg"
-          alt=""
-          className="pointer-events-none absolute -right-10 top-6 hidden w-[26rem] opacity-[0.08] lg:block"
-        />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <p className="text-sm font-semibold text-accent">
-            {facts.partner} · {facts.since}
-          </p>
-          <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-[1.15] tracking-tight sm:text-5xl">
-            SEGURANÇA SEM LIMITES,{" "}
-            <span className="mt-1 block">
-              PROTEÇÃO <span className="text-accent">SOB MEDIDA.</span>
-            </span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-            Câmeras, alarmes e controle de acesso com equipamentos Intelbras, em {company.area}.
-            Redes e a parte elétrica entram como apoio desses sistemas.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <WhatsAppLink href={waLink(messages.home)} className={primaryButtonClass}>
-              <IconWhatsApp className="h-4 w-4" />
-              Pedir análise gratuita
-            </WhatsAppLink>
-            <Link to={pages.planos.path} className={secondaryButtonClass}>
-              Ver planos de manutenção
-            </Link>
+      <section className="hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="wrap hero-grid">
+          <div>
+            <p className="eyebrow">
+              {facts.partner} · {facts.since}
+            </p>
+            <h1>
+              SEGURANÇA SEM LIMITES,{" "}
+              <span className="l2">
+                PROTEÇÃO <span className="hl nw">SOB MEDIDA.</span>
+              </span>
+            </h1>
+            <p className="lead">
+              Câmeras, alarmes e controle de acesso com equipamentos Intelbras, em {company.area}.
+              Redes e a parte elétrica entram como apoio desses sistemas.
+            </p>
+            <div className="actions" id="hero-actions">
+              <WhatsAppLink href={waLink(messages.home)} className="btn btn-primary">
+                <IconWhatsApp />
+                Pedir análise gratuita
+              </WhatsAppLink>
+              <Link to={pages.planos.path} className="btn btn-ghost">
+                Ver planos de manutenção
+              </Link>
+            </div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art art-1">
+              <img className="sym" src="/brand/symbol.svg" alt="" width={664} height={655} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="Dados da empresa" className="border-b border-white/10">
-        <ul className="mx-auto grid max-w-6xl gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-          {[facts.since, facts.partner, facts.equipment, facts.area].map((item) => (
-            <li key={item} className="bg-navy px-5 py-5 text-sm font-medium text-white">
-              {item}
-            </li>
-          ))}
-        </ul>
+      <section className="facts" aria-label="Dados da empresa">
+        <div className="wrap">
+          <ul>
+            {factItems.map((item) => {
+              const Icon = item.icon
+              return (
+                <li key={item.label}>
+                  <Icon />
+                  <span>{item.label}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <h2 className="text-3xl font-semibold tracking-tight">O que a CheckInfra instala</h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-mist">
-          O trabalho é em segurança eletrônica. A análise de segurança gratuita é o caminho para
-          começar.
-        </p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {homeServices.map((service, index) => {
-            const Icon = serviceIcons[index] ?? IconCamera
-            return (
-              <li key={service.href}>
-                <Link
-                  to={service.href}
-                  className="flex h-full flex-col rounded-3xl border border-white/10 bg-navy-2 p-6 hover:border-accent/50"
-                >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-navy text-accent">
-                    <Icon />
+      <section className="block services">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>O que a CheckInfra instala</h2>
+            <p>O trabalho é em segurança eletrônica. A análise de segurança gratuita é o caminho para começar.</p>
+          </div>
+          <ul className="cards">
+            {homeServices.map((service, index) => {
+              const Icon = serviceIcons[index] ?? IconCamera
+              return (
+                <li key={service.href}>
+                  <Link to={service.href} className="card">
+                    <span className="tile">
+                      <Icon />
+                    </span>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                    <span className="more">
+                      Ver esta página <IconArrow />
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="note">{facts.support}</p>
+        </div>
+      </section>
+
+      <section className="block steps">
+        <div className="wrap">
+          <div className="sec-head single">
+            <h2>Como começa</h2>
+          </div>
+          <ol>
+            {steps.map((step, index) => {
+              const number = String(index + 1).padStart(2, "0")
+              return (
+                <li className="step" key={step.title}>
+                  <span className="n" aria-hidden="true">
+                    {number}
                   </span>
-                  <h3 className="mt-4 text-xl font-semibold">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-mist">{service.text}</p>
-                  <span className="mt-4 text-sm font-semibold text-accent">Ver esta página</span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">{facts.support}</p>
-      </section>
-
-      <section className="border-y border-white/10 bg-navy-2/60">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <h2 className="text-3xl font-semibold tracking-tight">Como começa</h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="rounded-3xl border border-white/10 p-6">
-                <p className="text-sm font-semibold text-accent">0{index + 1}</p>
-                <h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mist">{step.text}</p>
-              </li>
-            ))}
+                  <h3>
+                    <span className="sr-only">{number} </span>
+                    {step.title}
+                  </h3>
+                  <p>{step.text}</p>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <h2 className="text-3xl font-semibold tracking-tight">Planos de manutenção</h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-mist">
-          Contrato de 12 meses. Cada plano inclui o anterior. Peças cobradas à parte.
-        </p>
-        <div className="mt-8">
+      <section className="block plans">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>Planos de manutenção</h2>
+            <p>Contrato de 12 meses. Cada plano inclui o anterior. Peças cobradas à parte.</p>
+          </div>
           <PlanCards showPageLink />
         </div>
       </section>
 
-      <section className="border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <h2 className="text-3xl font-semibold tracking-tight">Clientes que confiam</h2>
-          <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+      <section className="block clients" aria-labelledby="h-clientes">
+        <div className="wrap">
+          <div className="sec-head single">
+            <h2 id="h-clientes">Clientes que confiam</h2>
+          </div>
+          <ul className="quotes" tabIndex={0} aria-labelledby="h-clientes">
             {clients.map((client) => (
-              <li
-                key={client.name}
-                className="flex flex-col rounded-3xl border border-white/10 bg-navy-2 p-6"
-              >
-                <div className="flex items-center gap-4">
+              <li className="quote" key={client.name}>
+                <div className="q-head">
                   <img
                     src={client.logo}
-                    alt={client.name}
-                    width={512}
-                    height={512}
-                    className="h-16 w-16 shrink-0 rounded-2xl bg-white object-contain p-1"
+                    alt=""
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div>
-                    <p className="text-xs font-semibold tracking-wide text-accent">Cliente</p>
-                    <h3 className="text-lg font-semibold text-white">{client.name}</h3>
+                    <p className="k">Cliente</p>
+                    <h3>{client.name}</h3>
                   </div>
                 </div>
-                <blockquote className="mt-5 flex-1 border-l-2 border-accent pl-4 text-sm leading-relaxed text-mist">
+                <blockquote>
                   <p>{client.quote}</p>
                 </blockquote>
-                <footer className="mt-5 border-t border-white/10 pt-4">
-                  <p className="text-sm font-semibold text-white">{client.author}</p>
-                  <p className="text-sm text-muted">{client.role}</p>
+                <footer>
+                  <b>{client.author}</b>
+                  {client.role}
                 </footer>
               </li>
             ))}
@@ -158,18 +193,18 @@ export function Home() {
         </div>
       </section>
 
-      <section className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Peça a análise gratuita</h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-mist">
-              O canal é o WhatsApp {company.phoneDisplay}.
-            </p>
+      <section className="cta-final">
+        <div className="wrap">
+          <div className="cta-box">
+            <div>
+              <h2>Peça a análise gratuita</h2>
+              <p>O canal é o WhatsApp {company.phoneDisplay}.</p>
+            </div>
+            <WhatsAppLink href={waLink(messages.home)} className="btn btn-primary">
+              <IconWhatsApp />
+              Chamar no WhatsApp
+            </WhatsAppLink>
           </div>
-          <WhatsAppLink href={waLink(messages.home)} className={primaryButtonClass}>
-            <IconWhatsApp className="h-4 w-4" />
-            Chamar no WhatsApp
-          </WhatsAppLink>
         </div>
       </section>
     </>

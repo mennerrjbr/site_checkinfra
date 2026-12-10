@@ -21,6 +21,11 @@ const routes = [
   "favicon.svg",
   "brand/logo.png",
   "brand/symbol.svg",
+  "fonts/manrope-latin-var.woff2",
+  "fonts/OFL-Manrope.txt",
+  "clients/mlb-assessoria-contabil.webp",
+  "clients/creche-gente-curiosa.webp",
+  "clients/deck65.webp",
   "wa/hook.php",
   "wa/.htaccess",
 ]
