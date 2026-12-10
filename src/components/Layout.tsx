@@ -91,7 +91,7 @@ export function Layout() {
           </nav>
           <WhatsAppLink href={waLink(headerMessage)} className="btn btn-primary header-cta">
             <IconWhatsApp />
-            WhatsApp
+            Falar no WhatsApp
           </WhatsAppLink>
           <button
             ref={menuButton}
@@ -115,7 +115,8 @@ export function Layout() {
             <div>
               <Logo loading="lazy" />
               <p>
-                Segurança eletrônica em {company.area}. {facts.partner}. {facts.equipment}.
+                Segurança eletrônica em {company.area}. {facts.partner}, somente com equipamentos
+                Intelbras.
               </p>
             </div>
             <div>

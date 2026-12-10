@@ -30,11 +30,11 @@ npm run preview
 
 ## Planos de manutenção
 
-Contrato de 12 meses. Peças à parte. Cada plano inclui o anterior. Na lista comum dos planos, a condição contratual é atendimento em horário comercial.
+Contrato de 12 meses. Peças à parte. Cada plano inclui o anterior.
 
 - Essencial, R$ 180/mês: até 8 câmeras ou 1 sistema de alarme. Visita preventiva a cada 3 meses. Suporte remoto.
 - Padrão, R$ 350/mês: inclui o Essencial, com câmeras (até 16) e alarme. Visita preventiva mensal. Mão de obra corretiva incluída.
-- Completo, a partir de R$ 550/mês: inclui o Padrão, com até 32 câmeras (16 a mais que o Padrão), alarme, controle de acesso e rede. Visita preventiva mensal. Prioridade no atendimento. O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local.
+- Completo, a partir de R$ 550/mês: inclui o Padrão, com até 32 câmeras, alarme, controle de acesso e rede. Visita preventiva mensal. Prioridade no atendimento. O preço final depende do escopo do controle de acesso do local.
 
 ## Deploy
 

@@ -22,24 +22,23 @@ export function Planos() {
       </section>
       <section className="block prose-sec">
         <div className="wrap">
-          <div className="prose-grid">
-            <h2>Como ler os planos</h2>
-            <div className="prose">
+          <div className="sec-head single">
+            <h2>Qual plano escolher para o seu sistema</h2>
+          </div>
+          <div className="prose">
               <p>Cada plano inclui o anterior.</p>
               <p>
-                No Essencial, o limite é até 8 câmeras ou 1 sistema de alarme. É um ou o outro, não os
-                dois juntos nesse valor. A visita preventiva é a cada 3 meses, com suporte remoto. R$ 180
-                por mês.
+                Essencial, R$ 180/mês: até 8 câmeras ou 1 sistema de alarme (um ou outro). Preventiva a
+                cada 3 meses e suporte remoto.
               </p>
               <p>
-                O Padrão inclui o Essencial e reúne câmeras (até 16) e alarme. A visita preventiva é
-                mensal e a mão de obra corretiva está incluída. R$ 350 por mês.
+                Padrão, R$ 350/mês: câmeras (até 16) e alarme no mesmo contrato. Preventiva mensal e mão
+                de obra corretiva incluída.
               </p>
               <p>
-                O Completo inclui o Padrão e soma controle de acesso e rede. O limite de câmeras sobe
-                para 32, 16 a mais que o Padrão, com alarme. A visita preventiva é mensal, com prioridade
-                no atendimento. O valor começa em R$ 550 por mês. O valor sobe em relação ao Padrão
-                porque inclui o controle de acesso; o preço final depende do controle de acesso do local.
+                Completo, a partir de R$ 550/mês: até 32 câmeras, alarme, controle de acesso e rede.
+                Preventiva mensal e prioridade no atendimento. O preço final depende do escopo do
+                controle de acesso do local.
               </p>
               <p>
                 <WhatsAppLink href={waLink(messages.planos)} className="btn btn-primary">
@@ -47,7 +46,6 @@ export function Planos() {
                   Pedir análise gratuita
                 </WhatsAppLink>
               </p>
-            </div>
           </div>
         </div>
       </section>

@@ -82,7 +82,6 @@ const required = [
   "R$ 550",
   "wa.me/5521975369597",
   "análise de segurança gratuita",
-  "horário comercial",
   "Contrato de 12 meses",
   "Peças cobradas à parte",
 ]
@@ -164,13 +163,8 @@ for (const file of htmlFiles) {
   if (/MLB(?! Assessoria Contábil)/.test(html)) {
     errors.push(`${file} menciona MLB sem o nome completo`)
   }
-  const commercialHours = html.match(/Atendimento em horário comercial/g) ?? []
-  const planListPage = /\/dist\/index\.html$/.test(file) || /\/planos\/index\.html$/.test(file)
-  if (planListPage && commercialHours.length !== 1) {
-    errors.push(`${file} deve ter a condição de horário comercial uma vez, tem ${commercialHours.length}`)
-  }
-  if (!planListPage && commercialHours.length > 0) {
-    errors.push(`${file} repete atendimento em horário comercial fora da lista de planos`)
+  if (/horário comercial/i.test(html)) {
+    errors.push(`${file} ainda menciona horário comercial`)
   }
   for (const pattern of forbidden) {
     if (pattern.test(voice)) errors.push(`${file} contém padrão proibido ${pattern}`)

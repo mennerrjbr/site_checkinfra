@@ -20,12 +20,9 @@ export function Sobre() {
           <div className="prose">
             <p>{facts.history}</p>
             <p>{facts.owner}</p>
-            <p>A área de atuação é {company.area}.</p>
+            <p>{facts.served}</p>
             <p>{facts.intelbras}</p>
-            <p>
-              O serviço principal é segurança eletrônica: câmeras (CFTV), alarmes e controle de acesso.
-              {` ${facts.support}`}
-            </p>
+            <p>{facts.focus}</p>
             <h2>Clientes que confiam</h2>
             <ul className="client-names">
               {clients.map((client) => (
@@ -36,8 +33,8 @@ export function Sobre() {
               ))}
             </ul>
             <p>
-              A entrada para um serviço novo é a <Link to="/">análise de segurança gratuita</Link>. Os
-              contratos de manutenção estão na página de <Link to={pages.planos.path}>planos</Link>.
+              Para começar, peça a <Link to="/">análise de segurança gratuita</Link>. Os planos de
+              manutenção estão na página de <Link to={pages.planos.path}>planos</Link>.
             </p>
             <p>
               Razão social: {company.legalName}. CNPJ {company.cnpj}. O contato é o WhatsApp{" "}

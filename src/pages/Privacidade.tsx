@@ -47,7 +47,6 @@ export function Privacidade() {
               <p>
                 A hospedagem pode guardar registros técnicos de acesso, como IP, data, página e
                 navegador, para operar o site. A CheckInfra não usa esses registros para publicidade.
-                Este aviso não informa um prazo de guarda porque ele não está definido aqui.
               </p>
             </section>
             <section>

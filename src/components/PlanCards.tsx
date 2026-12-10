@@ -47,7 +47,7 @@ export function PlanCards({ showPageLink = false }: { showPageLink?: boolean }) 
       </div>
       {showPageLink ? (
         <p className="note">
-          Condições e encaixe de cada serviço na página de <Link to="/planos">planos de manutenção</Link>.
+          Veja as condições de cada plano na página de <Link to="/planos">planos de manutenção</Link>.
         </p>
       ) : null}
     </>

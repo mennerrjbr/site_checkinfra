@@ -67,11 +67,11 @@ export function IconBadge({ className }: IconProps) {
   )
 }
 
-export function IconBox({ className }: IconProps) {
+export function IconNote({ className }: IconProps) {
   return (
     <Svg className={className}>
-      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-      <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+      <path d="M7 3.5h7.2L19 8.2V20.5H7z" />
+      <path d="M14 3.5V8.2H19M9.5 12.5h5M9.5 16h3" />
     </Svg>
   )
 }

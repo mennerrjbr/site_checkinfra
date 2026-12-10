@@ -4,38 +4,47 @@ import {
   IconAlarm,
   IconArrow,
   IconBadge,
-  IconBox,
   IconCalendar,
   IconCamera,
+  IconNote,
   IconPin,
   IconWhatsApp,
 } from "../components/Icons.tsx"
 import { PlanCards } from "../components/PlanCards.tsx"
 import { Seo } from "../components/Seo.tsx"
 import { WhatsAppLink } from "../components/WhatsAppLink.tsx"
-import { clients, company, facts, homeServices, messages, pages, waLink } from "../content/site.ts"
+import {
+  clients,
+  company,
+  facts,
+  homeServices,
+  messages,
+  pages,
+  pendingApproval,
+  waLink,
+} from "../content/site.ts"
 
 const serviceIcons = [IconCamera, IconAlarm, IconAccess] as const
 
 const factItems = [
   { icon: IconCalendar, label: facts.since },
   { icon: IconBadge, label: facts.partner },
-  { icon: IconBox, label: facts.equipment },
+  { icon: IconNote, label: facts.analysis },
   { icon: IconPin, label: facts.area },
 ] as const
 
 const steps = [
   {
     title: "Análise gratuita",
-    text: "O contato começa no WhatsApp, com o pedido de análise de segurança gratuita.",
+    text: "Você chama no WhatsApp e pede a análise de segurança gratuita.",
   },
   {
     title: "Visita agendada",
-    text: "A visita técnica é agendada.",
+    text: "Marcamos uma visita técnica para avaliar o local.",
   },
   {
     title: "Instalação Intelbras",
-    text: "A instalação usa somente equipamentos Intelbras. A manutenção, se for contratada, segue um dos planos.",
+    text: "Instalamos o sistema com equipamentos Intelbras. Se quiser, contrate depois um plano de manutenção.",
   },
 ] as const
 
@@ -56,10 +65,7 @@ export function Home() {
                 PROTEÇÃO <span className="hl nw">SOB MEDIDA.</span>
               </span>
             </h1>
-            <p className="lead">
-              Câmeras, alarmes e controle de acesso com equipamentos Intelbras, em {company.area}.
-              Redes e a parte elétrica entram como apoio desses sistemas.
-            </p>
+            <p className="lead">{pendingApproval.heroLead}</p>
             <div className="actions" id="hero-actions">
               <WhatsAppLink href={waLink(messages.home)} className="btn btn-primary">
                 <IconWhatsApp />
@@ -98,7 +104,10 @@ export function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2>O que a CheckInfra instala</h2>
-            <p>O trabalho é em segurança eletrônica. A análise de segurança gratuita é o caminho para começar.</p>
+            <p>
+              Instalação e manutenção de segurança eletrônica para residências e empresas, em{" "}
+              {company.area}.
+            </p>
           </div>
           <ul className="cards">
             {homeServices.map((service, index) => {
@@ -112,7 +121,7 @@ export function Home() {
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
                     <span className="more">
-                      Ver esta página <IconArrow />
+                      {service.more} <IconArrow />
                     </span>
                   </Link>
                 </li>
@@ -198,7 +207,7 @@ export function Home() {
           <div className="cta-box">
             <div>
               <h2>Peça a análise gratuita</h2>
-              <p>O canal é o WhatsApp {company.phoneDisplay}.</p>
+              <p>Chame no WhatsApp {company.phoneDisplay} e conte o que você quer proteger.</p>
             </div>
             <WhatsAppLink href={waLink(messages.home)} className="btn btn-primary">
               <IconWhatsApp />

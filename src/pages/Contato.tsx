@@ -12,15 +12,15 @@ export function Contato() {
         meta={pages.contato}
         eyebrow="WhatsApp"
         title="Contato"
-        lede="O contato da CheckInfra é pelo WhatsApp. Este site não tem formulário."
+        lede="Fale com a CheckInfra pelo WhatsApp."
       />
       <section className="block">
         <div className="wrap contact-grid">
           <div className="contact-card">
             <h2>WhatsApp {company.phoneDisplay}</h2>
             <p>
-              A mensagem abre com um texto pronto, conforme o botão. O texto pode ser editado antes do
-              envio. Se puder, diga o tipo de imóvel e a cidade.
+              Ao clicar, o WhatsApp abre com uma mensagem pronta, que você pode editar. Se puder, diga o
+              tipo de imóvel e a cidade.
             </p>
             <WhatsAppLink href={waLink(messages.contato)} className="btn btn-primary">
               <IconWhatsApp />
