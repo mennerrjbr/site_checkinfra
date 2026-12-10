@@ -126,7 +126,7 @@ export type PageMeta = {
 export const pages = {
   home: {
     path: "/",
-    title: "Câmeras, alarmes e controle de acesso em Nova Iguaçu | CheckInfra",
+    title: "Câmeras, alarmes e controle de acesso em Nova Iguaçu",
     description:
       "Segurança sem limites, proteção sob medida. Câmeras, alarmes e controle de acesso Intelbras em Nova Iguaçu e região. Análise gratuita pelo WhatsApp.",
     robots: "index,follow",
