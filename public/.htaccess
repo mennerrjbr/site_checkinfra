@@ -59,6 +59,7 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 
   SetEnvIf Request_URI "^/assets/" checkinfra_asset
+  SetEnvIf Request_URI "^/fonts/.*\.woff2$" checkinfra_asset
   Header set Cache-Control "public, max-age=31536000, immutable" env=checkinfra_asset
 
   Header set X-Content-Type-Options "nosniff"
@@ -75,4 +76,5 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType image/svg+xml .svg
   AddType application/javascript .js
+  AddType font/woff2 .woff2
 </IfModule>

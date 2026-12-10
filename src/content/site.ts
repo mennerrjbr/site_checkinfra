@@ -10,19 +10,23 @@ export const company = {
   area: "Nova Iguaçu e região",
 } as const
 
+export const homeLead =
+  "Projetos de câmeras, alarmes e controle de acesso com equipamentos Intelbras, com análise de segurança gratuita em Nova Iguaçu e região."
+
 export const facts = {
-  since: "Desde 2013",
+  since: "No ofício desde 2013",
   partner: "Parceiro Intelbras",
-  equipment: "Somente equipamentos Intelbras",
   area: company.area,
   analysis: "Análise de segurança gratuita",
-  owner: "A CheckInfra é operada pelo proprietário.",
   history:
-    "A atuação em segurança eletrônica é desde 2013. O CNPJ atual, da Reis Segurança Eletrônica e TI Ltda, é de 2022.",
+    "O responsável pela CheckInfra está no ofício de segurança eletrônica desde 2013. O CNPJ atual, da Reis Segurança Eletrônica e TI Ltda, é de 2022.",
+  served: "Atendemos residências e empresas em Nova Iguaçu e região.",
   intelbras:
-    "A CheckInfra é Parceiro Intelbras. A parceria é formal, e o serviço é feito somente com equipamentos Intelbras. A empresa participa de diversos treinamentos da Intelbras.",
+    "A CheckInfra é Parceiro Intelbras: a parceria é formal e trabalhamos somente com equipamentos Intelbras. A empresa participa de diversos treinamentos da Intelbras.",
+  focus:
+    "Nosso foco é segurança eletrônica: câmeras (CFTV), alarmes e controle de acesso. Redes (TI) e elétrica entram como apoio à instalação desses sistemas. Em redes, a MLB Assessoria Contábil é cliente atual.",
   support:
-    "Redes (TI) e elétrica são serviços de apoio à instalação e ao funcionamento dos sistemas de segurança. Em redes, a MLB Assessoria Contábil é cliente atual.",
+    "Redes (TI) e elétrica entram como apoio à instalação dos sistemas de segurança. Em redes, a MLB Assessoria Contábil é cliente atual.",
 } as const
 
 export function waLink(message: string): string {
@@ -50,11 +54,7 @@ export const messages = {
   notFound: "Olá! Vim pelo site da CheckInfra e não encontrei a página que procurava.",
 } as const
 
-export const sharedPlanTerms = [
-  "Contrato de 12 meses",
-  "Peças cobradas à parte",
-  "Atendimento em horário comercial",
-] as const
+export const sharedPlanTerms = ["Contrato de 12 meses", "Peças cobradas à parte"] as const
 
 export type Plan = {
   id: "essencial" | "padrao" | "completo"
@@ -75,7 +75,7 @@ export const plans: readonly Plan[] = [
     price: "R$ 180",
     fromPrice: false,
     period: "/mês",
-    summary: "Para um conjunto menor de câmeras ou para um sistema de alarme.",
+    summary: "Para quem tem poucas câmeras ou só um sistema de alarme.",
     items: [
       "Até 8 câmeras ou 1 sistema de alarme",
       "Visita preventiva a cada 3 meses",
@@ -105,12 +105,12 @@ export const plans: readonly Plan[] = [
     period: "/mês",
     summary: "Inclui o Padrão, com até 32 câmeras, alarme, controle de acesso e rede.",
     items: [
-      "Até 32 câmeras (16 a mais que o Padrão) e alarme",
+      "Até 32 câmeras e alarme",
       "Controle de acesso e rede",
       "Visita preventiva mensal",
       "Prioridade no atendimento",
     ],
-    note: "O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local.",
+    note: "O preço final depende do escopo do controle de acesso do local.",
     message: messages.completo,
   },
 ]
@@ -126,9 +126,9 @@ export type PageMeta = {
 export const pages = {
   home: {
     path: "/",
-    title: "CheckInfra | Segurança sem limites, proteção sob medida",
+    title: "Câmeras, alarmes e controle de acesso em Nova Iguaçu",
     description:
-      "Segurança sem limites, proteção sob medida. Câmeras, alarmes e controle de acesso com equipamentos Intelbras em Nova Iguaçu e região. Análise de segurança gratuita.",
+      "Segurança sem limites, proteção sob medida. Câmeras, alarmes e controle de acesso Intelbras em Nova Iguaçu e região. Análise gratuita pelo WhatsApp.",
     robots: "index,follow",
     crumb: "Início",
   },
@@ -136,7 +136,7 @@ export const pages = {
     path: "/planos",
     title: "Planos de manutenção | CheckInfra",
     description:
-      "Planos Essencial, Padrão e Completo. Contrato de 12 meses e peças à parte, em Nova Iguaçu e região.",
+      "Planos de manutenção de câmeras e alarmes a partir de R$ 180/mês em Nova Iguaçu e região. Contrato de 12 meses, peças à parte.",
     robots: "index,follow",
     crumb: "Planos",
   },
@@ -166,9 +166,9 @@ export const pages = {
   },
   sobre: {
     path: "/sobre",
-    title: "Sobre a CheckInfra | Segurança eletrônica desde 2013",
+    title: "Sobre a CheckInfra | No ofício desde 2013",
     description:
-      "CheckInfra atua em segurança eletrônica desde 2013, é Parceiro Intelbras e atende Nova Iguaçu e região. Empresa operada pelo proprietário.",
+      "CheckInfra: segurança eletrônica para residências e empresas em Nova Iguaçu e região, com o responsável no ofício desde 2013. Parceiro Intelbras.",
     robots: "index,follow",
     crumb: "Sobre",
   },
@@ -284,23 +284,23 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
     message: messages.cameras,
     h1: "Câmeras e CFTV em Nova Iguaçu",
     lede: "Instalação de sistema de câmeras com equipamentos Intelbras, a partir de uma análise de segurança gratuita.",
-    problemTitle: "O que fica descoberto sem imagem",
+    problemTitle: "Por que ter câmeras",
     problem: [
       "Sem câmera, o que acontece no imóvel não fica registrado.",
-      "Um ponto sem imagem, uma câmera fora da posição combinada ou um sistema parado deixa aquela área sem registro.",
+      "Um ponto sem câmera, ou com câmera parada ou fora de posição, fica sem registro.",
     ],
     solutionTitle: "O que a CheckInfra faz",
     solution: [
-      "A entrada é uma análise de segurança gratuita, pedida pelo WhatsApp.",
-      "A visita técnica é agendada.",
-      "O sistema de câmeras é instalado com equipamentos Intelbras.",
+      "Você pede a análise de segurança gratuita pelo WhatsApp.",
+      "Marcamos uma visita técnica.",
+      "Instalamos o sistema de câmeras com equipamentos Intelbras.",
     ],
     includedTitle: "O que está incluído nesse atendimento",
     included: [
       "Análise de segurança gratuita",
       "Equipamentos Intelbras",
       "Instalação do sistema de câmeras",
-      "Contrato de manutenção, se for contratado",
+      "Plano de manutenção opcional",
     ],
     planTitle: "Qual plano combina",
     planIntro:
@@ -319,7 +319,7 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
       {
         href: "/planos#completo",
         name: "Completo",
-        text: "Inclui o Padrão e chega a 32 câmeras, 16 a mais que o Padrão, com alarme, controle de acesso e rede. Visita mensal e prioridade no atendimento. A partir de R$ 550 por mês. O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local.",
+        text: "Inclui o Padrão e chega a 32 câmeras, com alarme, controle de acesso e rede. Visita mensal e prioridade no atendimento. A partir de R$ 550 por mês. O preço final depende do escopo do controle de acesso do local.",
       },
     ],
   },
@@ -328,23 +328,23 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
     message: messages.alarmes,
     h1: "Alarmes em Nova Iguaçu",
     lede: "Instalação de sistema de alarme com equipamentos Intelbras, a partir de uma análise de segurança gratuita.",
-    problemTitle: "Quando a entrada no imóvel passa sem aviso",
+    problemTitle: "Por que ter alarme",
     problem: [
-      "Porta, janela ou área interna sem detecção dependem de alguém notar o fato na hora.",
-      "O sistema de alarme existe para disparar nos pontos em que os sensores foram instalados.",
+      "Porta, janela ou área interna sem sensor dependem de alguém perceber a invasão na hora.",
+      "O alarme dispara quando os sensores instalados detectam a invasão.",
     ],
     solutionTitle: "O que a CheckInfra faz",
     solution: [
-      "A entrada é uma análise de segurança gratuita, pedida pelo WhatsApp.",
-      "A visita técnica é agendada.",
-      "O alarme é instalado com equipamentos Intelbras.",
+      "Você pede a análise de segurança gratuita pelo WhatsApp.",
+      "Marcamos uma visita técnica.",
+      "Instalamos o sistema de alarme com equipamentos Intelbras.",
     ],
     includedTitle: "O que está incluído nesse atendimento",
     included: [
       "Análise de segurança gratuita",
       "Equipamentos Intelbras",
       "Instalação do sistema de alarme",
-      "Contrato de manutenção, se for contratado",
+      "Plano de manutenção opcional",
     ],
     planTitle: "Qual plano combina",
     planIntro:
@@ -363,7 +363,7 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
       {
         href: "/planos#completo",
         name: "Completo",
-        text: "Inclui o Padrão e chega a 32 câmeras, 16 a mais que o Padrão, com alarme, controle de acesso e rede. Visita mensal e prioridade no atendimento. A partir de R$ 550 por mês. O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local.",
+        text: "Inclui o Padrão e chega a 32 câmeras, com alarme, controle de acesso e rede. Visita mensal e prioridade no atendimento. A partir de R$ 550 por mês. O preço final depende do escopo do controle de acesso do local.",
       },
     ],
   },
@@ -372,23 +372,23 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
     message: messages.acesso,
     h1: "Controle de acesso em Nova Iguaçu",
     lede: "Instalação de controle de acesso com equipamentos Intelbras, a partir de uma análise de segurança gratuita.",
-    problemTitle: "Quando não dá para saber quem entrou",
+    problemTitle: "Por que ter controle de acesso",
     problem: [
-      "Chave compartilhada ou um acesso sem controle dificultam saber quem passou por aquele ponto.",
-      "O controle de acesso organiza a entrada nos pontos em que é instalado.",
+      "Com chave compartilhada, fica difícil saber quem passou por uma porta.",
+      "O controle de acesso organiza a entrada nos pontos onde é instalado.",
     ],
     solutionTitle: "O que a CheckInfra faz",
     solution: [
-      "A entrada é uma análise de segurança gratuita, pedida pelo WhatsApp.",
-      "A visita técnica é agendada.",
-      "O controle de acesso é instalado com equipamentos Intelbras.",
+      "Você pede a análise de segurança gratuita pelo WhatsApp.",
+      "Marcamos uma visita técnica.",
+      "Instalamos o controle de acesso com equipamentos Intelbras.",
     ],
     includedTitle: "O que está incluído nesse atendimento",
     included: [
       "Análise de segurança gratuita",
       "Equipamentos Intelbras",
       "Instalação do controle de acesso",
-      "Contrato de manutenção no plano Completo, se for contratado",
+      "Manutenção do controle de acesso no plano Completo, se contratada",
     ],
     planTitle: "Qual plano combina",
     planIntro:
@@ -397,7 +397,7 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
       {
         href: "/planos#completo",
         name: "Completo",
-        text: "Inclui o Padrão e chega a 32 câmeras, 16 a mais que o Padrão, com alarme, controle de acesso e rede. Visita preventiva mensal e prioridade no atendimento. A partir de R$ 550 por mês. O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local.",
+        text: "Inclui o Padrão e chega a 32 câmeras, com alarme, controle de acesso e rede. Visita preventiva mensal e prioridade no atendimento. A partir de R$ 550 por mês. O preço final depende do escopo do controle de acesso do local.",
       },
     ],
   },
@@ -406,8 +406,8 @@ export const servicePages: Record<"cameras" | "alarmes" | "acesso", ServicePageC
 export const clients = [
   {
     name: "MLB Assessoria Contábil",
-    detail: "Cliente atual de TI.",
-    logo: "/clients/mlb-assessoria-contabil.png",
+    detail: "Cliente atual de redes (TI).",
+    logo: "/clients/mlb-assessoria-contabil.webp",
     quote:
       "Nossa parceria com a Checkinfra já dura mais de 3 anos e transformou a nossa operação. Eles realizaram uma reestruturação completa da nossa TI, implementando ferramentas colaborativas e soluções integradas de Inteligência Artificial. Com o novo ecossistema de compartilhamento de arquivos — que garante segurança absoluta e alta disponibilidade — a produtividade e a confiança da nossa equipe deram um salto exponencial.",
     author: "Mirian Neves",
@@ -415,8 +415,8 @@ export const clients = [
   },
   {
     name: "Creche Gente Curiosa",
-    detail: "Cliente de referência, com contrato de manutenção.",
-    logo: "/clients/creche-gente-curiosa.png",
+    detail: "Contrato de manutenção.",
+    logo: "/clients/creche-gente-curiosa.webp",
     quote:
       "Antes da Checkinfra, sofríamos muito com a falta de suporte técnico. Hoje, nossas solicitações são resolvidas sempre dentro do prazo programado e contamos com uma manutenção preventiva rigorosa. O maior diferencial é a entrega completa da infraestrutura: não precisamos mais procurar eletricistas à parte para implementar nossos projetos de segurança eletrônica. Eles resolvem tudo de ponta a ponta com muita competência.",
     author: "Roselene Nascimento",
@@ -425,7 +425,7 @@ export const clients = [
   {
     name: "Deck65 Depósito & Tabacaria",
     detail: "",
-    logo: "/clients/deck65.png",
+    logo: "/clients/deck65.webp",
     quote:
       "Fizemos nosso sistema de câmeras com a empresa Checkinfra e só temos a agradecer. O orçamento foi justo e a atenção, do momento do orçamento até o pós-venda, é muito boa. Em breve pretendemos aumentar a quantidade de câmeras e já sabemos quem vai cuidar disso... Checkinfra! Gratidão... 🏆",
     author: "Allan Reis",
@@ -437,17 +437,20 @@ export const homeServices = [
   {
     href: pages.cameras.path,
     title: "Câmeras (CFTV)",
-    text: "Sistema de câmeras com equipamentos Intelbras.",
+    text: "Câmeras Intelbras para acompanhar e gravar o que acontece no seu imóvel.",
+    more: "Ver câmeras",
   },
   {
     href: pages.alarmes.path,
     title: "Alarmes",
-    text: "Sistema de alarme com equipamentos Intelbras.",
+    text: "Alarme Intelbras que dispara quando os sensores detectam uma invasão.",
+    more: "Ver alarmes",
   },
   {
     href: pages.acesso.path,
     title: "Controle de acesso",
-    text: "Controle de acesso com equipamentos Intelbras.",
+    text: "Controle de quem entra, com equipamentos Intelbras.",
+    more: "Ver controle de acesso",
   },
 ] as const
 
@@ -498,7 +501,7 @@ export function jsonLdFor(pathname: string): JsonLd {
           name: "Plano Completo",
           url: `${company.url}/planos#completo`,
           description:
-            "A partir de R$ 550 por mês. Contrato de 12 meses. Inclui o Padrão, com até 32 câmeras (16 a mais que o Padrão), alarme, controle de acesso e rede. Visita preventiva mensal. Prioridade no atendimento. O valor sobe em relação ao Padrão porque inclui o controle de acesso; o preço final depende do controle de acesso do local. Peças cobradas à parte.",
+            "A partir de R$ 550 por mês. Contrato de 12 meses. Inclui o Padrão, com até 32 câmeras, alarme, controle de acesso e rede. Visita preventiva mensal. Prioridade no atendimento. O preço final depende do escopo do controle de acesso do local. Peças cobradas à parte.",
         },
       ],
     },
