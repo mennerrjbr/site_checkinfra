@@ -19,8 +19,8 @@ import {
   facts,
   homeServices,
   messages,
+  homeLead,
   pages,
-  pendingApproval,
   waLink,
 } from "../content/site.ts"
 
@@ -65,7 +65,7 @@ export function Home() {
                 PROTEÇÃO <span className="hl nw">SOB MEDIDA.</span>
               </span>
             </h1>
-            <p className="lead">{pendingApproval.heroLead}</p>
+            <p className="lead">{homeLead}</p>
             <div className="actions" id="hero-actions">
               <WhatsAppLink href={waLink(messages.home)} className="btn btn-primary">
                 <IconWhatsApp />

@@ -10,26 +10,14 @@ export const company = {
   area: "Nova Iguaçu e região",
 } as const
 
-/**
- * Três textos que o dono ainda pode trocar antes do merge.
- * 1. heroLead — proposta do subtítulo, aplicada por enquanto.
- * 2. ownerLine — mantido de propósito.
- * 3. sobreDescription — proposta da meta de /sobre, aplicada por enquanto.
- */
-export const pendingApproval = {
-  heroLead:
-    "Câmeras, alarmes e controle de acesso Intelbras para residências e empresas, em Nova Iguaçu e região. Comece pela análise de segurança gratuita.",
-  ownerLine: "A CheckInfra é operada pelo proprietário.",
-  sobreDescription:
-    "CheckInfra: segurança eletrônica para residências e empresas em Nova Iguaçu e região, com o responsável no ofício desde 2013. Parceiro Intelbras.",
-} as const
+export const homeLead =
+  "Projetos de câmeras, alarmes e controle de acesso com equipamentos Intelbras, com análise de segurança gratuita em Nova Iguaçu e região."
 
 export const facts = {
   since: "No ofício desde 2013",
   partner: "Parceiro Intelbras",
   area: company.area,
   analysis: "Análise de segurança gratuita",
-  owner: pendingApproval.ownerLine,
   history:
     "O responsável pela CheckInfra está no ofício de segurança eletrônica desde 2013. O CNPJ atual, da Reis Segurança Eletrônica e TI Ltda, é de 2022.",
   served: "Atendemos residências e empresas em Nova Iguaçu e região.",
@@ -179,7 +167,8 @@ export const pages = {
   sobre: {
     path: "/sobre",
     title: "Sobre a CheckInfra | No ofício desde 2013",
-    description: pendingApproval.sobreDescription,
+    description:
+      "CheckInfra: segurança eletrônica para residências e empresas em Nova Iguaçu e região, com o responsável no ofício desde 2013. Parceiro Intelbras.",
     robots: "index,follow",
     crumb: "Sobre",
   },

@@ -19,7 +19,6 @@ export function Sobre() {
         <div className="wrap">
           <div className="prose">
             <p>{facts.history}</p>
-            <p>{facts.owner}</p>
             <p>{facts.served}</p>
             <p>{facts.intelbras}</p>
             <p>{facts.focus}</p>
