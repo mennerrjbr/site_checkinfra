@@ -10,6 +10,7 @@ import {
   IconPin,
   IconWhatsApp,
 } from "../components/Icons.tsx"
+import { NatalEtiqueta, NatalHeroDeco } from "../components/NatalLayer.tsx"
 import { PlanCards } from "../components/PlanCards.tsx"
 import { Seo } from "../components/Seo.tsx"
 import { WhatsAppLink } from "../components/WhatsAppLink.tsx"
@@ -54,8 +55,10 @@ export function Home() {
       <Seo pathname={pages.home.path} />
       <section className="hero">
         <div className="hero-bg" aria-hidden="true" />
+        <NatalHeroDeco />
         <div className="wrap hero-grid">
           <div>
+            <NatalEtiqueta />
             <p className="eyebrow">
               {facts.partner} · {facts.since}
             </p>
