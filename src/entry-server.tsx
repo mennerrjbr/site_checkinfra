@@ -2,6 +2,8 @@ import { renderToString } from "react-dom/server"
 import { StaticRouter } from "react-router-dom/server"
 import { App } from "./App.tsx"
 import { canonicalUrl, getMeta, jsonLdFor, prerenderPaths } from "./content/site.ts"
+import "./index.css"
+import "./natal.css"
 
 export { prerenderPaths }
 

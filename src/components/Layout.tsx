@@ -12,6 +12,7 @@ import {
 } from "../content/site.ts"
 import { IconWhatsApp } from "./Icons.tsx"
 import { Logo } from "./Logo.tsx"
+import { NatalTopo } from "./NatalLayer.tsx"
 import { WhatsAppLink } from "./WhatsAppLink.tsx"
 
 export function Layout() {
@@ -69,6 +70,7 @@ export function Layout() {
       <a className="skip" href="#conteudo">
         Ir para o conteúdo
       </a>
+      <NatalTopo />
       <header className="site-header">
         <div className="wrap">
           <Link to="/" className="brand" aria-label="checkinfra, página inicial">
