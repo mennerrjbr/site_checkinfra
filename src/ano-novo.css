@@ -1,0 +1,172 @@
+/* ==========================================================================
+   CheckInfra · Camada Ano Novo / Réveillon 2027 · OPÇÃO 3 — "Virada 2027"
+   (noturna e marcante)
+   --------------------------------------------------------------------------
+   Como funciona
+   - Arquivo isolado: carregar DEPOIS do CSS do site. Sem a classe
+     "tema-ano-novo" no <body>, nada muda no site.
+   - Ativar:  <body class="tema-ano-novo">  + inserir o snippet ano-novo-layer.html.
+   - Reverter: remover a classe "tema-ano-novo" do <body> (1 minuto).
+   - Todo seletor começa com "body.tema-ano-novo"; a única exceção é a regra
+     que oculta os elementos .an-* quando a classe não existe.
+   - Sem imagens: arcos, raios e fogos em SVG inline. Brilho sutil desligado com
+     prefers-reduced-motion: reduce.
+   - A manchete continua igual: branca, com só "SOB MEDIDA." em azul #00B9F2.
+   Paleta: azul-noite #061120, marinho #0B1426, azul #00B9F2, champanhe #E5C16C.
+   ========================================================================== */
+
+body.tema-ano-novo {
+  --an-noite: #061120;
+  --an-noite-2: #0a1830;
+  --an-champanhe: #e5c16c;
+  --an-prata: #d7e1ec;
+  --an-azul: #00b9f2;
+}
+
+/* Elementos da camada somem se a classe não estiver ativa */
+.an-defs,
+.an-deco,
+.an-pilula { display: none; }
+
+body.tema-ano-novo .an-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Hero em noite de Réveillon ---------- */
+body.tema-ano-novo .hero {
+  color: #fff;
+  background:
+    radial-gradient(55% 65% at 80% 48%, rgba(0, 185, 242, .18), transparent 64%),
+    radial-gradient(40% 50% at 78% 46%, rgba(229, 193, 108, .10), transparent 66%),
+    linear-gradient(180deg, var(--an-noite) 0%, var(--an-noite-2) 100%);
+}
+body.tema-ano-novo .hero-bg {
+  background: repeating-linear-gradient(-27deg, transparent 0 46px, rgba(255, 255, 255, .03) 46px 47px);
+}
+body.tema-ano-novo .hero > .wrap { position: relative; z-index: 1; }
+
+/* céu: arcos, raios e fogos geométricos */
+body.tema-ano-novo .an-deco {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+body.tema-ano-novo .an-ceu { position: absolute; inset: 0; width: 100%; height: 100%; }
+body.tema-ano-novo .an-ceu-d { display: block; }
+body.tema-ano-novo .an-ceu-m { display: none; }
+
+body.tema-ano-novo .an-anel { fill: none; stroke-width: 1; }
+body.tema-ano-novo .an-anel-gold { stroke: var(--an-champanhe); }
+body.tema-ano-novo .an-anel-blue { stroke: var(--an-azul); }
+body.tema-ano-novo .an-raios line { stroke: var(--an-champanhe); stroke-width: 1; stroke-linecap: round; }
+body.tema-ano-novo .an-fw line { stroke-linecap: round; }
+body.tema-ano-novo .an-fw-gold line,
+body.tema-ano-novo .an-fw-gold circle { stroke: var(--an-champanhe); }
+body.tema-ano-novo .an-fw-gold .an-dot { fill: var(--an-champanhe); stroke: none; }
+body.tema-ano-novo .an-fw-blue line,
+body.tema-ano-novo .an-fw-blue circle { stroke: var(--an-azul); }
+body.tema-ano-novo .an-fw-blue .an-dot { fill: var(--an-azul); stroke: none; }
+body.tema-ano-novo .an-st-gold { fill: var(--an-champanhe); }
+body.tema-ano-novo .an-st-blue { fill: #7fdcff; }
+body.tema-ano-novo .an-pt { fill: #e9eef5; }
+
+/* textos do hero em claro; "SOB MEDIDA." segue azul sobre o bloco marinho */
+body.tema-ano-novo .hero h1 { color: #fff; }                 /* 18,9:1 */
+body.tema-ano-novo .hero .hl {
+  background: #0f2340;
+  color: #00b9f2;                                           /* 6,9:1 */
+  box-shadow: inset 0 0 0 1px rgba(0, 185, 242, .28);
+}
+body.tema-ano-novo .hero .lead { color: var(--an-prata); }   /* 14,3:1 */
+body.tema-ano-novo .hero .eyebrow { color: #7fdcff; }        /* > 10:1 */
+body.tema-ano-novo .hero .btn-ghost {
+  color: #fff;
+  border-color: rgba(229, 193, 108, .85);
+}
+body.tema-ano-novo .hero .btn-ghost:hover {
+  background: var(--an-champanhe);
+  border-color: var(--an-champanhe);
+  color: var(--an-noite);
+}
+
+/* ---------- Pílula translúcida "✦ FELIZ ANO NOVO · 2027" ---------- */
+body.tema-ano-novo .an-pilula {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 1.25rem;
+  padding: .45rem .95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 193, 108, .75);
+  background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+}
+body.tema-ano-novo .an-pilula .an-ico { display: block; flex: none; }
+body.tema-ano-novo .an-pilula .an-ico-star {
+  width: .7rem;
+  height: .7rem;
+  fill: var(--an-champanhe);
+}
+body.tema-ano-novo .an-sep { color: var(--an-champanhe); letter-spacing: 0; }
+body.tema-ano-novo .an-pilula-ano { color: var(--an-champanhe); }
+body.tema-ano-novo .hero .eyebrow { display: flex; width: fit-content; }
+
+/* ---------- Brilho suave ao redor do escudo ---------- */
+body.tema-ano-novo .art-1 {
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(0, 185, 242, .26), transparent 68%),
+    linear-gradient(160deg, #122444, #081427);
+  box-shadow:
+    0 0 0 1px rgba(229, 193, 108, .45),
+    0 0 56px rgba(0, 185, 242, .30),
+    0 30px 60px -20px rgba(0, 0, 0, .7);
+}
+body.tema-ano-novo .art-1 .sym {
+  filter: drop-shadow(0 0 14px rgba(0, 185, 242, .45));
+}
+
+/* filete champanhe fino separando hero e barra de diferenciais */
+body.tema-ano-novo .facts { box-shadow: inset 0 1px 0 rgba(229, 193, 108, .5); }
+
+/* brilho lento do céu (desligado em movimento reduzido) */
+@media (prefers-reduced-motion: no-preference) {
+  body.tema-ano-novo .an-ceu { animation: an-brilho 7s ease-in-out infinite; }
+  @keyframes an-brilho {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .78; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.tema-ano-novo .an-deco *,
+  body.tema-ano-novo .an-ceu,
+  body.tema-ano-novo .an-pilula * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Celular (o emblema fica oculto; fogos no alto, à direita) ---------- */
+@media (width <= 959px) {
+  body.tema-ano-novo .an-ceu-d { display: none; }
+  body.tema-ano-novo .an-ceu-m { display: block; }
+  body.tema-ano-novo .hero-grid { padding-top: 6.25rem; }
+}
+@media (width <= 719px) {
+  body.tema-ano-novo .an-pilula {
+    font-size: .75rem;
+    margin-bottom: 1.05rem;
+    padding: .4rem .85rem;
+  }
+}
