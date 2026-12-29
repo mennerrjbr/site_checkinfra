@@ -4,6 +4,7 @@ import { App } from "./App.tsx"
 import { canonicalUrl, getMeta, jsonLdFor, prerenderPaths } from "./content/site.ts"
 import "./index.css"
 import "./natal.css"
+import "./ano-novo.css"
 
 export { prerenderPaths }
 

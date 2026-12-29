@@ -10,6 +10,7 @@ import {
   IconPin,
   IconWhatsApp,
 } from "../components/Icons.tsx"
+import { AnoNovoHeroDeco, AnoNovoPilula } from "../components/AnoNovoLayer.tsx"
 import { NatalEtiqueta, NatalHeroDeco } from "../components/NatalLayer.tsx"
 import { PlanCards } from "../components/PlanCards.tsx"
 import { Seo } from "../components/Seo.tsx"
@@ -55,10 +56,12 @@ export function Home() {
       <Seo pathname={pages.home.path} />
       <section className="hero">
         <div className="hero-bg" aria-hidden="true" />
+        <AnoNovoHeroDeco />
         <NatalHeroDeco />
         <div className="wrap hero-grid">
           <div>
             <NatalEtiqueta />
+            <AnoNovoPilula />
             <p className="eyebrow">
               {facts.partner} · {facts.since}
             </p>
